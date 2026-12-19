@@ -7,8 +7,8 @@
 #   SPECULATIVE=0 ./start.sh restart   # without the drafter (for comparison)
 #   DRY_RUN=1 ./start.sh           # print the docker command and exit
 #
-# Weights: uses MODEL_DIR / DRAFT_DIR if set, else your Hugging Face cache (HF_CACHE),
-# and downloads anything missing into that cache on first start.
+# Weights: uses MODEL_DIR / DRAFT_DIR if set, else your Hugging Face cache (HF_CACHE), else
+# ~/models/hf/<repo name>/, and downloads anything missing into the HF cache on first start.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 source ./scripts/config.sh
@@ -46,6 +46,9 @@ for pair in "MODEL_DIR:/model:$MODEL_ID" "DRAFT_DIR:/draft:$DRAFT_ID"; do
     log "Using $repo from $dir"
   elif [[ -n "$(hf_snapshot "$repo")" ]]; then
     log "Using $repo from the HF cache ($HF_CACHE)"
+  elif [[ -f "$MODELS_ROOT/${repo##*/}/config.json" ]]; then
+    MOUNTS+=(-v "$(readlink -f "$MODELS_ROOT/${repo##*/}"):$target:ro")
+    log "Using $repo from $MODELS_ROOT/${repo##*/}"
   else
     log "$repo not found locally; the container will download it into $HF_CACHE"
   fi

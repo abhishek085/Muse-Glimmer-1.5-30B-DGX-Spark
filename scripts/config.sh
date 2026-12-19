@@ -11,6 +11,7 @@ DRAFT_ID="${DRAFT_ID:-meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant}"
 HF_CACHE="${HF_CACHE:-$HOME/.cache/huggingface}"   # weights are found here, or downloaded here
 MODEL_DIR="${MODEL_DIR:-}"                         # optional: a plain folder with the model (e.g. hf download --local-dir)
 DRAFT_DIR="${DRAFT_DIR:-}"                         # optional: same for the drafter
+MODELS_ROOT="${MODELS_ROOT:-$HOME/models/hf}"       # also checked: $MODELS_ROOT/<repo name>/ (layout used by other DGX Spark recipes)
 CACHE_DIR="${CACHE_DIR:-./.cache}"                 # torch.compile / Triton caches, makes restarts faster
 
 SERVED_MODEL_NAME="${SERVED_MODEL_NAME:-muse-glimmer-1.5-30b}"

@@ -56,7 +56,9 @@ cd Muse-Glimmer-1.5-30B-DGX-Spark
 
 **Weights already in your Hugging Face cache** (`hf download meta-models/Muse-Glimmer-1.5-30B-NVFP4` and `...-NVFP4-assistant`): `./start.sh` finds and uses them, nothing is downloaded.
 
-**Weights in plain folders** (e.g. `hf download ... --local-dir`):
+**Weights in `~/models/hf/<repo name>/`** (the layout other DGX Spark recipes use, e.g. `~/models/hf/Muse-Glimmer-1.5-30B-NVFP4`): found automatically too.
+
+**Weights in other plain folders** (e.g. `hf download ... --local-dir`):
 
 ```bash
 MODEL_DIR=/path/to/Muse-Glimmer-1.5-30B-NVFP4 \
@@ -125,6 +127,7 @@ Set in the environment or in `./.env` (copy [`.env.example`](.env.example)). The
 | `KV_CACHE_DTYPE` | `auto` | BF16 KV. Meta's 4-bit `nvfp4_swa_fp8` is not verified on this image |
 | `HF_CACHE` | `~/.cache/huggingface` | Where weights are found or downloaded |
 | `MODEL_DIR` / `DRAFT_DIR` | empty | Use plain folders instead of the HF cache |
+| `MODELS_ROOT` | `~/models/hf` | Also looked in: `$MODELS_ROOT/<repo name>/` |
 | `DEFAULT_REASONING_EFFORT` | empty (model default `xhigh`) | Server-side default `low` / `medium` / `high` / `xhigh`; requests can still override |
 | `QWEN_THINKING_COMPAT` | `1` | Treat `chat_template_kwargs.enable_thinking: false` (sent by clients written for Qwen) as `reasoning_effort: low` |
 | `SERVED_MODEL_ALIASES` | empty | Extra model names to accept, e.g. the name an existing client already sends |
