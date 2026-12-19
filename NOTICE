@@ -1,0 +1,34 @@
+Muse-Glimmer-1.5-30B-DGX-Spark
+Copyright 2026 abhishek085 (https://github.com/abhishek085)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository builds on, and includes modified source code from:
+
+- vLLM (https://github.com/vllm-project/vllm), Apache License 2.0,
+  Copyright contributors to the vLLM project.
+  patches/muse_glimmer.py is vllm/model_executor/models/muse_glimmer.py as of
+  vLLM pull request #75696 "Muse glimmer 1.5 -- draft changes"
+  (https://github.com/vllm-project/vllm/pull/75696, commit 9a768a06 on
+  github.com/ruanslv/vllm, author: ruanslv), with one local modification: a
+  backport of BaseProcessingInfo.get_mm_processor_defaults /
+  mm_processor_defaults / _get_effective_mm_processor_kwargs from upstream vLLM
+  (vllm/multimodal/processing/context.py at commit 0baddc70), marked
+  "Local backport" in the file, so it runs on the pinned base image.
+  The container image is built FROM the public vllm/vllm-openai image, which
+  carries its own licenses for vLLM and its bundled dependencies.
+
+- Qwen4-35B-FP8-DGX-Spark by MiaAI-Lab
+  (https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark), Apache License 2.0,
+  Copyright 2026 MiaAI-Lab.
+  The recipe structure (start.sh / stop.sh / scripts/config.sh with .env
+  overrides, resolving weights from MODEL_DIR or the Hugging Face cache and
+  downloading what is missing, DRY_RUN, the wait-for-ready loop) and the README
+  layout are adapted from it. That recipe itself builds on TensorFold
+  (https://github.com/ashhart/TensorFold, Apache License 2.0, Copyright 2026
+  TensorFold contributors). No TensorFold code is included here.
+
+No model weights or drafter checkpoints are distributed in this repository or
+in the container image. Muse Glimmer 1.5 and its DFlash-2 drafter are published
+by Meta under the Apache License 2.0 and the Muse Glimmer 1.5 Usage Policy;
+they are downloaded from Hugging Face by the user at run time.
